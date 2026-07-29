@@ -537,7 +537,7 @@ function updateFilterBadges() {
     `);
   }
 
-  if (maxPrice < 35000) {
+  if (maxPrice < 1000000) {
     hasActiveFilter = true;
     badgesContainer.insertAdjacentHTML('beforeend', `
       <span class="badge bg-secondary text-light d-flex align-items-center gap-1">
@@ -568,8 +568,8 @@ function clearFilter(type) {
 function clearAllFilters() {
   document.getElementById('search').value = '';
   document.getElementById('categoryFilter').value = 'all';
-  document.getElementById('priceFilter').value = '35000';
-  document.getElementById('priceVal').textContent = 'Rs 35,000';
+  document.getElementById('priceFilter').value = '1000000';
+  document.getElementById('priceVal').textContent = 'Rs 1,000,000';
   document.getElementById('sortSelect').value = 'default';
   renderProductsGrid();
 }
