@@ -1,0 +1,417 @@
+/* ==========================================================================
+   Design Tokens & Themes
+   ========================================================================== */
+:root {
+  /* System Typography */
+  --font-primary: 'Outfit', sans-serif;
+  --font-accent: 'Space Grotesk', sans-serif;
+
+  /* Custom Color Tokens (using light-dark) */
+  --bg-color: light-dark(#f4f6fa, #0b0f19);
+  --glass-bg: light-dark(rgba(255, 255, 255, 0.75), rgba(15, 22, 38, 0.7));
+  --glass-border: light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.08));
+  --text-color: light-dark(#1f2937, #f3f4f6);
+  --text-muted: light-dark(#6b7280, #9ca3af);
+
+  /* Cyber Theme Accents */
+  --cyber-primary: #00f0ff;      /* Cyan neon */
+  --cyber-accent: #ff007f;       /* Pink/Magenta neon */
+  --cyber-glow-cyan: rgba(0, 240, 255, 0.35);
+  --cyber-glow-magenta: rgba(255, 0, 127, 0.35);
+
+  --scrollbar-thumb: light-dark(#cbd5e1, #1e293b);
+  --scrollbar-track: light-dark(#f1f5f9, #0f172a);
+
+  /* Theme Setup */
+  color-scheme: light dark;
+}
+
+/* Light theme overrides */
+[data-bs-theme="light"] {
+  --bg-color: #f4f6fa;
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --text-color: #1f2937;
+  --text-muted: #6b7280;
+  --cyber-primary: #0088cc;
+  --cyber-accent: #d0006f;
+  --cyber-glow-cyan: rgba(0, 136, 204, 0.15);
+  --cyber-glow-magenta: rgba(208, 0, 111, 0.15);
+}
+
+/* Dark theme overrides */
+[data-bs-theme="dark"] {
+  --bg-color: #0b0f19;
+  --glass-bg: rgba(15, 22, 38, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --text-color: #f3f4f6;
+  --text-muted: #9ca3af;
+  --cyber-primary: #00f0ff;
+  --cyber-accent: #ff007f;
+}
+
+/* ==========================================================================
+   Global Reset & Base styles
+   ========================================================================== */
+body {
+  font-family: var(--font-primary);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.4s ease, color 0.4s ease;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.font-space {
+  font-family: var(--font-accent);
+}
+
+/* Custom Scrollbars */
+:root {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 4px;
+  }
+}
+
+/* ==========================================================================
+   Glassmorphism UI Framework
+   ========================================================================== */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.15);
+}
+
+.navbar-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+/* ==========================================================================
+   Interactive UI elements
+   ========================================================================== */
+/* Brand Logo styling */
+.brand-bracket {
+  color: var(--cyber-accent);
+  font-family: var(--font-accent);
+  font-weight: 800;
+  font-size: 1.4rem;
+}
+.brand-text {
+  font-family: var(--font-accent);
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+.brand-text-accent {
+  font-family: var(--font-accent);
+  font-weight: 800;
+  color: var(--cyber-primary);
+  letter-spacing: 1px;
+}
+
+/* Cyber Theme Buttons */
+.btn-cyber {
+  background-color: var(--cyber-primary);
+  color: #000 !important;
+  font-weight: 600;
+  border: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px var(--cyber-glow-cyan);
+}
+.btn-cyber:hover:not(:disabled) {
+  background-color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+.btn-cyber:disabled {
+  background-color: #374151;
+  color: #9ca3af !important;
+  box-shadow: none;
+}
+
+.btn-cyber-accent {
+  background-color: var(--cyber-accent);
+  color: #fff !important;
+  font-weight: 600;
+  border: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px var(--cyber-glow-magenta);
+}
+.btn-cyber-accent:hover:not(:disabled) {
+  background-color: #fff;
+  color: #000 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+.btn-outline-cyber {
+  color: var(--text-color);
+  border: 1px solid var(--glass-border);
+  background-color: transparent;
+  transition: all 0.3s ease;
+}
+.btn-outline-cyber:hover {
+  border-color: var(--cyber-primary);
+  box-shadow: 0 0 10px var(--cyber-glow-cyan);
+  transform: translateY(-2px);
+}
+
+.bg-cyber-accent {
+  background-color: var(--cyber-primary) !important;
+}
+
+/* ==========================================================================
+   Hero & Timer Section
+   ========================================================================== */
+.hero-section {
+  background: radial-gradient(circle at top, rgba(0, 240, 255, 0.05), transparent 60%);
+}
+
+.hero-glow {
+  position: absolute;
+  top: -50%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, var(--cyber-glow-cyan) 0%, transparent 70%);
+  filter: blur(50px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-title {
+  font-family: var(--font-accent);
+  font-weight: 800;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, var(--text-color) 40%, var(--cyber-primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+/* Countdown Clock styling */
+.time-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 70px;
+}
+.time-value {
+  font-family: var(--font-accent);
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--cyber-primary);
+  text-shadow: 0 0 10px var(--cyber-glow-cyan);
+}
+.time-label {
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+  margin-top: 5px;
+}
+.timer-separator {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  line-height: 1;
+  margin-top: -15px;
+}
+
+/* ==========================================================================
+   Card Elements & Grid
+   ========================================================================== */
+.product-card {
+  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease;
+  overflow: hidden;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+  border-color: var(--cyber-primary) !important;
+}
+
+.product-card .card-img-wrapper {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #111827, #1f2937);
+  aspect-ratio: 4/3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-card img, .product-card svg {
+  transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.product-card:hover img, .product-card:hover svg {
+  transform: scale(1.1);
+}
+
+.product-badge-soldout {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background-color: rgba(0,0,0,0.85);
+  border: 1px solid #dc3545;
+  color: #dc3545;
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+
+.product-badge-stock {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background-color: rgba(220, 53, 69, 0.15);
+  border: 1px solid #dc3545;
+  color: #dc3545;
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+
+.product-wishlist-btn {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: rgba(15, 22, 38, 0.75);
+  border: 1px solid var(--glass-border);
+  color: var(--text-color);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.product-wishlist-btn:hover {
+  color: #ff007f;
+  border-color: #ff007f;
+  background: rgba(255, 0, 127, 0.1);
+}
+
+.product-wishlist-btn.active {
+  color: #ff007f;
+  background: rgba(255, 0, 127, 0.15);
+  border-color: #ff007f;
+}
+
+/* ==========================================================================
+   Form validation custom style
+   ========================================================================== */
+.form-control:focus, .form-select:focus {
+  border-color: var(--cyber-primary);
+  box-shadow: 0 0 0 0.25rem var(--cyber-glow-cyan);
+}
+
+.form-range::-webkit-slider-thumb {
+  background: var(--cyber-primary);
+}
+.form-range::-webkit-slider-thumb:active {
+  background: var(--cyber-primary);
+}
+
+/* Validation styling */
+.was-validated .form-control:invalid {
+  border-color: #dc3545;
+}
+.was-validated .form-control:valid {
+  border-color: #198754;
+}
+
+/* ==========================================================================
+   Utility Classes Missing from Bootstrap
+   ========================================================================== */
+
+/* Cyber accent text colour */
+.text-cyber-accent {
+  color: var(--cyber-primary) !important;
+}
+
+/* Letter-spacing utilities (Tailwind-style) */
+.tracking-wider  { letter-spacing: 0.05em; }
+.tracking-widest { letter-spacing: 0.1em; }
+
+/* 2-line text clamp for card descriptions */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Cart summary shown/hidden via JS using Bootstrap d-none class */
+/* Offcanvas - styled to match glass-card in dark/light mode */
+.offcanvas {
+  background: var(--glass-bg) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-left: 1px solid var(--glass-border) !important;
+  max-width: 420px;
+  width: 92vw !important;
+}
+
+/* Modal - ensure glass styling */
+.modal-content {
+  background: var(--glass-bg) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Floating label bg transparency fix */
+.form-floating > label {
+  color: var(--text-muted);
+}
+.form-floating > .form-control:focus ~ label,
+.form-floating > .form-control:not(:placeholder-shown) ~ label {
+  color: var(--cyber-primary);
+}
+
+/* Footer always sticks at bottom */
+.footer {
+  margin-top: auto;
+}
+
+/* ==========================================================================
+   Responsive & Animation Adjustments
+   ========================================================================== */
+@media (max-width: 576px) {
+  .hero-title {
+    font-size: 2.2rem;
+  }
+  .time-value {
+    font-size: 2rem;
+  }
+}
