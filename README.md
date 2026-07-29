@@ -5,7 +5,7 @@
 ## Submission Details
 
 - **Name:** Syed Numan Shah
-- **Registration Number:** `CX-INT-2026-9842`
+- **Registration Number:** `CX-INT-2026-GEN-0192`
 - **Drop Concept Chosen:** Indie Tech Gadgets
 - **Live Vercel Link:** `cloudexify-web-p2-syed-numan-shah.vercel.app`
 
