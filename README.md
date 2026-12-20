@@ -58,6 +58,4 @@ SULTANGEAR is a limited-drop storefront for indie tech gadgets — mechanical ke
 
 | Desktop | Mobile |
 |---|---|
-| `<img width="1280" height="719" alt="image" src="https://github.com/user-attachments/assets/4471a4b7-3839-44b0-b3a5-fb64a13d7ea8" />
-` | `<img width="616" height="1280" alt="image" src="https://github.com/user-attachments/assets/8b91ecd5-aafd-471e-a5b0-a3001a15493b" />
-` |
+| <img width="640" alt="SultanGear desktop view" src="https://github.com/user-attachments/assets/4471a4b7-3839-44b0-b3a5-fb64a13d7ea8" /> | <img width="240" alt="SultanGear mobile view" src="https://github.com/user-attachments/assets/8b91ecd5-aafd-471e-a5b0-a3001a15493b" /> |
